@@ -30,7 +30,7 @@ Three demo issues in the `ShipCheck Demo` project (KAN) show the panel across th
 |---|---|
 | KAN-1 "Release checklist demo" | **53/100 — Not ready.** Assignee + due date set, but 1 of 2 subtasks still open, 0 of 2 linked issues resolved, no PR or Confluence page linked. |
 | KAN-2 "Blocked story demo" | **0/100 — Not ready.** All seven checks fail: no assignee, no due date, open subtask, blocked by KAN-1. |
-| KAN-6 "Release candidate — v1.0" | **Almost ready.** Subtasks 2/2 done, linked issue resolved, assignee + due date set, no open blockers. |
+| KAN-6 "Release candidate — v1.0" | **100/100 — Ready to ship.** Subtasks 2/2 done, linked KAN-3 resolved, assignee + due date set, no open blockers, Confluence page linked ✓; PR rule n/a (remote link ke PR #1 yang sudah di-merge, merge state unknown). |
 
 ## Project structure
 
