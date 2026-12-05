@@ -1,0 +1,40 @@
+# ShipCheck — Forge app manifest (Codegeist 2026)
+#
+# app.id below was written by `forge register` (5 Des 2026) — real ARI in
+# Developer Space "ShipCheck" (55fd205e-70d8-48f3-90dc-ee9406cb4926).
+# The app must have NO license block: a licensed app cannot be shared
+# via an installation link, and the installation link is mandatory
+# for Codegeist judging.
+
+modules:
+  jira:issuePanel:
+    - key: shipcheck-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: ShipCheck — Release Readiness
+      icon: https://developer.atlassian.com/platform/forge/images/forge-icon.svg
+  function:
+    - key: resolver
+      handler: resolvers/index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    # Jira data: issue details, subtasks, linked issues, remote links
+    - read:jira-work
+    # Assignee display names
+    - read:jira-user
+    # Teamwork Graph (Preview): Jira work item -> linked external PRs
+    - read:graph:issue:jira
+    - read:graph:pull-request:external
+    # Teamwork Graph: linked Confluence pages (queried best-effort)
+    - read:graph:page:confluence
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/17de102c-8696-470d-8671-84762863384e
