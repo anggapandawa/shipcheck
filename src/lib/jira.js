@@ -7,13 +7,15 @@
  * the whole panel.
  */
 
+import { route } from '@forge/api';
+
 const ISSUE_FIELDS =
   'summary,status,assignee,duedate,subtasks,issuelinks,labels,priority,issuetype,fixVersions,resolutiondate';
 
-async function fetchJson(requestJira, path) {
-  const res = await requestJira(path, { headers: { Accept: 'application/json' } });
+async function fetchJson(requestJira, routeObj) {
+  const res = await requestJira(routeObj, { headers: { Accept: 'application/json' } });
   if (!res.ok) {
-    throw new Error(`Jira request failed (${res.status}): ${path}`);
+    throw new Error(`Jira request failed (${res.status}): ${routeObj.value}`);
   }
   return res.json();
 }
@@ -22,7 +24,7 @@ async function fetchJson(requestJira, path) {
 export async function fetchIssue(requestJira, issueKey) {
   const data = await fetchJson(
     requestJira,
-    `/rest/api/3/issue/${encodeURIComponent(issueKey)}?fields=${ISSUE_FIELDS}`,
+    route`/rest/api/3/issue/${issueKey}?fields=${ISSUE_FIELDS}`,
   );
   const f = data.fields || {};
   return {
@@ -61,7 +63,7 @@ export async function fetchSubtasks(requestJira, issueKey, embeddedSubtasks) {
     const jql = `parent = ${issueKey} ORDER BY key ASC`;
     const data = await fetchJson(
       requestJira,
-      `/rest/api/3/search/jql?jql=${encodeURIComponent(jql)}&fields=status,summary&maxResults=100`,
+      route`/rest/api/3/search/jql?jql=${jql}&fields=status,summary&maxResults=100`,
     );
     if (Array.isArray(data.issues)) {
       return data.issues.map(normaliseSubtask);
@@ -128,7 +130,7 @@ function isPullRequestUrl(url) {
  */
 export async function fetchRemoteLinks(requestJira, issueKey) {
   try {
-    const links = await fetchJson(requestJira, `/rest/api/3/issue/${encodeURIComponent(issueKey)}/remotelink`);
+    const links = await fetchJson(requestJira, route`/rest/api/3/issue/${issueKey}/remotelink`);
     const confluencePages = [];
     const pullRequests = [];
     for (const link of Array.isArray(links) ? links : []) {
