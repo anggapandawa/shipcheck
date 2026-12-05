@@ -22,6 +22,16 @@ Rules with no applicable data are marked **n/a and excluded** from the score —
 
 **Verdicts:** ≥ 90 "Ready to ship" · 60–89 "Almost ready" · < 60 "Not ready".
 
+## Demo
+
+Three demo issues in the `ShipCheck Demo` project (KAN) show the panel across the whole range — the full walkthrough is in [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md):
+
+| Issue | Result |
+|---|---|
+| KAN-1 "Release checklist demo" | **53/100 — Not ready.** Assignee + due date set, but 1 of 2 subtasks still open, 0 of 2 linked issues resolved, no PR or Confluence page linked. |
+| KAN-2 "Blocked story demo" | **0/100 — Not ready.** All seven checks fail: no assignee, no due date, open subtask, blocked by KAN-1. |
+| KAN-6 "Release candidate — v1.0" | **Almost ready.** Subtasks 2/2 done, linked issue resolved, assignee + due date set, no open blockers. |
+
 ## Project structure
 
 ```
