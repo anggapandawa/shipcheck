@@ -255,11 +255,21 @@ export function computeReadiness(input) {
   const earned = applicable.reduce((sum, c) => sum + c.weight * c.value, 0);
   const score = totalWeight > 0 ? Math.round((earned / totalWeight) * 100) : 0;
 
+  // Dedupe blockers by key: one issue can be linked several times
+  // (e.g. "relates to" + "blocks"), but it should be listed once.
+  const seenBlockerKeys = new Set();
+  const dedupedBlockers = blockersOut.filter((b) => {
+    const k = b.key || b.label;
+    if (seenBlockerKeys.has(k)) return false;
+    seenBlockerKeys.add(k);
+    return true;
+  });
+
   return {
     score,
     verdict: verdictFor(score),
     checks,
-    blockers: blockersOut,
+    blockers: dedupedBlockers,
     missing,
   };
 }
