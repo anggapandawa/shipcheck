@@ -15,15 +15,13 @@
  * show a friendly message instead of a blank panel.
  */
 
-import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
+import { makeResolver } from '@forge/resolver';
+import api from '@forge/api';
 import { computeReadiness } from '../lib/scoring.js';
 import { fetchIssue, fetchSubtasks, splitIssueLinks, fetchRemoteLinks } from '../lib/jira.js';
 import { fetchLinkedPullRequests } from '../lib/teamworkGraph.js';
 
-const resolver = new Resolver();
-
-resolver.define('getReadiness', async (req) => {
+async function getReadiness(req) {
   const { issueKey, cloudId } = (req && req.payload) || {};
 
   if (!issueKey) {
@@ -114,6 +112,6 @@ resolver.define('getReadiness', async (req) => {
         `The Jira API returned an error (${e.message}). Check that the app has the read:jira-work scope and try again.`,
     };
   }
-});
+}
 
-export const handler = resolver.getDefinitions();
+export const handler = makeResolver({ getReadiness });
